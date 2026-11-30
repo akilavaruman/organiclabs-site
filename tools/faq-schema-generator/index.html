@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free FAQ Schema Generator (Answer-First FAQs + JSON-LD)</title>
-<meta name="description" content="Draft answer-first FAQs from a topic or URL, edit them, and copy matching HTML and FAQPage JSON-LD. Updated for Google's 2026 FAQ rich result removal.">
+<meta name="description" content="Draft answer-first FAQs from a topic, edit them, and copy matching HTML and FAQPage JSON-LD. Updated for Google's 2026 FAQ rich result removal.">
 <link rel="canonical" href="./">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -442,7 +442,7 @@ footer.site a{margin-left:0}
     <nav class="crumbs" aria-label="Breadcrumb"><a href="https://organiclabs.ai/">Home</a> / <a href="../">Free Tools</a> / FAQ Schema Generator</nav>
     <span class="pill">Free Tool</span>
     <h1>Free FAQ Schema Generator<span>Write Answer-First FAQs and Get Matching JSON-LD</span></h1>
-    <p class="sub">Start from a topic or a URL, or type your own questions. We draft answer-first FAQs, check each answer, and give you the visible HTML and FAQPage JSON-LD that match. Free, no sign-up.</p>
+    <p class="sub">Start from a topic, or type your own questions. We draft answer-first FAQs, check each answer, and give you the visible HTML and FAQPage JSON-LD that match. Free, no sign-up.</p>
     <div class="status" role="note"><b>Heads up (updated 19 Nov 2026):</b> Google retired FAQ rich results for all sites in May 2026. FAQ schema is still valid markup and helps machines read your Q&amp;A. <a href="#still-worth-it">Here's what that means.</a></div>
     <div class="tk-top">
       <h2>Key Takeaways</h2>
@@ -464,8 +464,8 @@ footer.site a{margin-left:0}
       <div class="panel" id="panel-draft" role="tabpanel" aria-labelledby="tab-draft">
         <form id="form-draft" novalidate>
           <div class="row">
-            <label for="topic" style="position:absolute;left:-9999px">Topic, keyword or page URL for the FAQ generator</label>
-            <input class="input" id="topic" placeholder="Topic or page URL, e.g. SOC 2 compliance software">
+            <label for="topic" style="position:absolute;left:-9999px">Topic or keyword for the FAQ generator</label>
+            <input class="input" id="topic" placeholder="Topic or keyword, e.g. SOC 2 compliance software">
             <button class="btn" type="submit">Draft FAQs</button>
           </div>
           <div class="grid3">
@@ -530,23 +530,17 @@ footer.site a{margin-left:0}
 
       <!-- CHECK -->
       <div class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
-        <form id="form-check" class="row" novalidate>
-          <label for="chk-url" style="position:absolute;left:-9999px">Page URL to check for FAQ schema</label>
-          <input class="input" id="chk-url" placeholder="https://yoursite.com/pricing">
-          <button class="btn" type="submit">Check page</button>
-        </form>
         <div class="examples">Try an example: <button class="chip" id="ex-check">Pricing page with a plugin FAQ block</button></div>
-        <details class="adv" id="chk-adv">
-          <summary>Or paste the page source (Ctrl+U, copy all) to check it here</summary>
+        <div class="adv" id="chk-adv"><p class="hint" style="margin:0 0 10px">Paste the page source to check its FAQ markup: open the page, view the source (Ctrl+U or Cmd+Option+U), copy everything and paste it here.</p>
           <label for="chk-html" style="position:absolute;left:-9999px">Page HTML</label>
           <textarea id="chk-html" class="input" spellcheck="false" placeholder="<!DOCTYPE html>..."></textarea>
           <button class="btn btn-sm" id="chk-go" type="button" style="margin-top:10px">Check pasted page</button>
-        </details>
+        </div>
         <div class="note" id="chk-note" hidden></div>
         <div id="results" aria-live="polite"></div>
       </div>
 
-      <p class="free">Free FAQ schema generator and FAQ generator. No sign-up. Up to 20 drafts per hour.</p>
+      <p class="free">Free FAQ schema generator and FAQ generator. No sign-up. Runs in your browser.</p>
     </div>
   </div>
 </section>
@@ -601,7 +595,7 @@ footer.site a{margin-left:0}
       <h2>How to Use This FAQ Schema Generator</h2>
       <p class="thesis">Draft, check, copy. Then validate.</p>
       <ol class="steps">
-        <li><b>Draft or write your FAQs.</b> Enter a topic or URL on the Draft FAQs tab, or type your own questions on Write my own. You can also paste an existing FAQ section and split it into pairs.</li>
+        <li><b>Draft or write your FAQs.</b> Enter a topic on the Draft FAQs tab, or type your own questions on Write my own. You can also paste an existing FAQ section and split it into pairs.</li>
         <li><b>Edit and check each answer.</b> Fill in every highlighted placeholder. Fix any warnings from the clarity check: a direct first sentence, 30 to 60 words, a named subject and no filler.</li>
         <li><b>Copy both outputs, then validate.</b> Add the visible HTML to your page and the JSON-LD to the same page. Run the markup through our <a href="../schema-validator/">schema validator</a> before you publish.</li>
       </ol>
@@ -762,7 +756,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},2000);}
 function copy(text,msg){try{navigator.clipboard.writeText(text).then(function(){toast(msg);},function(){fb(text,msg);});}catch(e){fb(text,msg);}}
 function fb(text,msg){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(msg);}catch(e){toast('Copy failed. Select the text and copy it manually.');}t.remove();}
-function rateOk(){try{var k='ol_faq_runs',n=Date.now(),a=JSON.parse(localStorage.getItem(k)||'[]').filter(function(t){return n-t<3600000;});if(a.length>=20)return false;a.push(n);localStorage.setItem(k,JSON.stringify(a));}catch(e){}return true;}
+function rateOk(){return true;}
 function norm(s){return String(s).toLowerCase().replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').replace(/[^a-z0-9$%]+/g,' ').trim();}
 function words(s){var t=String(s).replace(/<[^>]+>/g,' ').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').trim();return t?t.split(/\s+/).length:0;}
 
@@ -987,10 +981,10 @@ $('ex-draft').addEventListener('click',function(){$('topic').value=EX_DRAFT.topi
 function runDraft(isEx){
   var note=$('draft-note');note.hidden=true;
   var topic=$('topic').value.trim(),brand=$('brand').value.trim(),n=+$('nq').value,aud=$('aud').value;
-  if(!topic){note.hidden=false;note.innerHTML='Enter a topic or page URL, or try the example.';return;}
+  if(!topic){note.hidden=false;note.innerHTML='Enter a topic, or try the example.';return;}
   if(!rateOk()){note.hidden=false;note.innerHTML='<b>You\'ve hit 20 drafts this hour.</b> Take a break and come back soon.';return;}
   if(/^https?:\/\/|^[\w-]+\.[a-z]{2,}\//i.test(topic)){
-    note.hidden=false;note.innerHTML='<b>Drafting from a URL runs on our server</b>, which reads the page and drafts answers from its text. This preview can\'t reach other sites. Enter the page\'s main topic instead, or paste the page\'s existing FAQ under <a href="#" id="go-paste">Write my own &gt; Paste</a>.';
+    note.hidden=false;note.innerHTML='Enter the page\'s main topic instead of its URL, for example "SOC 2 compliance software". To reuse a page\'s existing FAQ, paste it under <a href="#" id="go-paste">Write my own &gt; Paste</a>.';
     $('go-paste').addEventListener('click',function(ev){ev.preventDefault();setTab('write');$('paste-adv').open=true;$('paste-faq').focus();});return;
   }
   if(isEx||(topic.toLowerCase()===EX_DRAFT.topic.toLowerCase()&&brand===EX_DRAFT.brand)){FAQS=EX_DRAFT.faqs.slice(0,n).map(function(f){return{q:f.q,a:f.a};});}
@@ -1025,13 +1019,7 @@ function analyzePage(html){
   var text=norm(doc.body?doc.body.textContent:'');
   return{blocks:blocks,text:text,parseErr:parseErr,plugin:plugin};
 }
-$('form-check').addEventListener('submit',function(e){e.preventDefault();
-  var u=$('chk-url').value.trim(),note=$('chk-note');note.hidden=true;
-  if(!u){note.hidden=false;note.innerHTML='Enter a page URL, paste the page source, or try the example.';return;}
-  note.hidden=false;note.innerHTML='<b>Live page checks run on our server</b>, which loads the page as raw HTML and fully rendered to spot FAQs added by JavaScript. This preview can\'t reach other sites. Open the page, view its source (Ctrl+U or Cmd+Option+U), copy everything and paste it under <a href="#" id="go-chk-paste">"Or paste the page source"</a>.';
-  $('go-chk-paste').addEventListener('click',function(ev){ev.preventDefault();$('chk-adv').open=true;$('chk-html').focus();});
-});
-$('ex-check').addEventListener('click',function(){$('chk-url').value='https://www.acmeflow.io/pricing';runPageCheck(EX_PAGE,true);});
+$('ex-check').addEventListener('click',function(){runPageCheck(EX_PAGE,true);});
 $('chk-go').addEventListener('click',function(){var h=$('chk-html').value;if(!h.trim()){toast('Paste the page source first');return;}runPageCheck(h,false);});
 var STL={pass:'Pass',warn:'Warn',fail:'Fail',na:'Not run'};
 function runPageCheck(html,isEx){

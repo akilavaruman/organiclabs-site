@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Schema Markup Validator (JSON-LD &amp; Rich Results)</title>
-<meta name="description" content="Paste a URL or JSON-LD. See errors, Google-required vs recommended fields, which rich results still exist in 2026, and what AI crawlers can actually read.">
+<meta name="description" content="Paste JSON-LD or your page source. See errors, Google-required vs recommended fields, which rich results still exist in 2026, and what AI crawlers can actually read.">
 <link rel="canonical" href="./">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "What is a schema markup validator?", "acceptedAnswer": { "@type": "Answer", "text": "A schema markup validator checks the structured data on a page (usually JSON-LD) for syntax errors, Schema.org vocabulary errors and missing properties. This one also checks Google's required fields, current rich result status and whether AI crawlers can see the markup." } },
-        { "@type": "Question", "name": "How do I check if my schema markup is working?", "acceptedAnswer": { "@type": "Answer", "text": "Paste the page URL into the validator, fix any errors, then confirm in Google's Rich Results Test. After publishing, watch the rich result reports in Search Console." } },
+        { "@type": "Question", "name": "How do I check if my schema markup is working?", "acceptedAnswer": { "@type": "Answer", "text": "Paste the page source or your JSON-LD into the validator, fix any errors, then confirm in Google's Rich Results Test. After publishing, watch the rich result reports in Search Console." } },
         { "@type": "Question", "name": "What's the difference between this tool and Google's Rich Results Test?", "acceptedAnswer": { "@type": "Answer", "text": "Google's test only checks the rich result types Google supports. This validator checks all Schema.org types, flags types Google no longer shows, and compares raw HTML with the rendered page. Use Google's test as the final word on eligibility." } },
         { "@type": "Question", "name": "Why is my schema valid but not showing a rich result?", "acceptedAnswer": { "@type": "Answer", "text": "The most common reasons: Google no longer shows that type (HowTo, FAQ and several others), a required property is missing, the markup doesn't match visible content, or Google simply chose not to show it. Valid markup makes a page eligible, not guaranteed." } },
         { "@type": "Question", "name": "Does schema markup help with ChatGPT and AI search?", "acceptedAnswer": { "@type": "Answer", "text": "It helps machines understand your brand and page, but a controlled Ahrefs study found adding schema alone didn't increase AI citations. Keep it accurate and in the server HTML, and focus on clear, answer-first content." } },
@@ -371,33 +371,12 @@ footer.site a{margin-left:0}
     <nav class="crumbs" aria-label="Breadcrumb"><a href="https://organiclabs.ai/">Home</a> / <a href="../">Free Tools</a> / Schema Markup Validator</nav>
     <span class="pill">Free Tool</span>
     <h1>Free Schema Markup Validator<span>Check Your Structured Data for Errors, Rich Results and AI Readiness</span></h1>
-    <p class="sub">Paste a URL or your JSON-LD. See errors, missing Google fields, which rich results you can still get, and whether AI crawlers can read your markup. Free, no sign-up.</p>
+    <p class="sub">Paste your JSON-LD or the page source. See errors, missing Google fields, which rich results you can still get, and whether AI crawlers can read your markup. Free, no sign-up.</p>
 
     <!-- TOOL -->
     <div class="tool" id="tool">
-      <div class="tabs" role="tablist" aria-label="Input type">
-        <button role="tab" aria-selected="true" data-tab="url" id="tab-url">URL</button>
-        <button role="tab" aria-selected="false" data-tab="code" id="tab-code">Paste code</button>
-      </div>
 
-      <div class="panel" id="panel-url" role="tabpanel" aria-labelledby="tab-url">
-        <form id="form-url" class="row" novalidate>
-          <label for="url" class="sr" style="position:absolute;left:-9999px">Page URL for the schema markup validator</label>
-          <input class="input" id="url" type="url" placeholder="https://www.yoursite.com/page" autocomplete="url">
-          <button class="btn" type="submit">Validate schema</button>
-        </form>
-        <div class="examples">Try an example:
-          <button class="chip" data-example="home">SaaS homepage</button>
-          <button class="chip" data-example="blog">Blog post</button>
-          <button class="chip" data-example="product">Product page</button>
-        </div>
-        <div class="opts">
-          <label class="toggle"><input type="checkbox" id="ai-toggle" checked> Also check what AI crawlers see</label>
-        </div>
-        <div class="note" id="url-note" hidden></div>
-      </div>
-
-      <div class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+      <div class="panel" id="panel-code">
         <label for="code" style="position:absolute;left:-9999px">Paste JSON-LD, Microdata, RDFa or full page HTML</label>
         <textarea id="code" spellcheck="false" placeholder='Paste JSON-LD (one or several blocks, with or without &lt;script&gt; tags), Microdata, RDFa, or your full page source.&#10;&#10;{&#10;  "@context": "https://schema.org",&#10;  "@type": "Organization",&#10;  "name": "Your Company"&#10;}'></textarea>
         <div class="opts">
@@ -411,9 +390,15 @@ footer.site a{margin-left:0}
           </span>
           <button class="btn" id="validate-code" type="button" style="min-height:48px">Validate schema</button>
         </div>
+        <div class="examples">Try an example:
+          <button class="chip" data-example="home">SaaS homepage</button>
+          <button class="chip" data-example="blog">Blog post</button>
+          <button class="chip" data-example="product">Product page</button>
+        </div>
+        <p class="note" style="margin-top:14px"><b>Checking a live page?</b> Open it, view the source (Ctrl+U or Cmd+Option+U), copy everything and paste it here. You'll also see whether your markup is in the raw HTML that AI crawlers read.</p>
       </div>
 
-      <p class="free">Free schema validator and schema checker. No login. Up to 20 checks per hour.</p>
+      <p class="free">Free schema validator and schema checker. No login. Runs in your browser.</p>
 
       <div id="results" aria-live="polite"></div>
     </div>
@@ -456,7 +441,7 @@ footer.site a{margin-left:0}
       <h2>How to Validate Schema Markup in 3 Steps</h2>
       <p class="thesis">Fix errors first. Then confirm with Google.</p>
       <ol class="steps">
-        <li><b>Paste a URL or your JSON-LD and click Validate schema.</b> Use the URL tab for live pages and the Paste code tab for snippets you haven't shipped yet.</li>
+        <li><b>Paste your JSON-LD or page source and click Validate schema.</b> Paste a snippet you haven't shipped yet, or the full source of a live page (Ctrl+U, copy all) to also see what AI crawlers can read.</li>
         <li><b>Read the summary, then open any block with errors.</b> Fix errors first, because they block rich results. Then work through warnings, which usually mean missing recommended fields.</li>
         <li><b>Re-validate, then confirm in Google's <a href="https://search.google.com/test/rich-results" rel="noopener">Rich Results Test</a> before you publish.</b> Google's test is the authority on eligibility. This tool tells you what to fix. Google's tool tells you whether it now qualifies.</li>
       </ol>
@@ -579,7 +564,7 @@ footer.site a{margin-left:0}
       <h2>FAQs</h2>
       <p class="stamp">These FAQs carry FAQPage markup. It's still valid Schema.org and describes the Q&amp;A on this page, even though Google no longer shows FAQ rich results.</p>
       <details><summary>What is a schema markup validator?</summary><p>A schema markup validator checks the structured data on a page (usually JSON-LD) for syntax errors, Schema.org vocabulary errors and missing properties. This one also checks Google's required fields, current rich result status and whether AI crawlers can see the markup.</p></details>
-      <details><summary>How do I check if my schema markup is working?</summary><p>Paste the page URL into the validator, fix any errors, then confirm in Google's Rich Results Test. After publishing, watch the rich result reports in Search Console.</p></details>
+      <details><summary>How do I check if my schema markup is working?</summary><p>Paste the page source or your JSON-LD into the validator, fix any errors, then confirm in Google's Rich Results Test. After publishing, watch the rich result reports in Search Console.</p></details>
       <details><summary>What's the difference between this tool and Google's Rich Results Test?</summary><p>Google's test only checks the rich result types Google supports. This validator checks all Schema.org types, flags types Google no longer shows, and compares raw HTML with the rendered page. Use Google's test as the final word on eligibility.</p></details>
       <details><summary>Why is my schema valid but not showing a rich result?</summary><p>The most common reasons: Google no longer shows that type (HowTo, FAQ and several others), a required property is missing, the markup doesn't match visible content, or Google simply chose not to show it. Valid markup makes a page eligible, not guaranteed.</p></details>
       <details><summary>Does schema markup help with ChatGPT and AI search?</summary><p>It helps machines understand your brand and page, but a controlled Ahrefs study found adding schema alone didn't increase AI citations. Keep it accurate and in the server HTML, and focus on clear, answer-first content.</p></details>
@@ -995,36 +980,16 @@ var $=function(id){return document.getElementById(id);};
 var lastReport=null;
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},1800);}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
-function setTab(t){
-  document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.tab===t?'true':'false');});
-  $('panel-url').hidden=t!=='url';$('panel-code').hidden=t!=='code';
-}
-document.querySelectorAll('[data-example]').forEach(function(b){b.addEventListener('click',function(){var ex=EX[b.dataset.example];$('url').value=ex.url;runUrl(ex.url);});});
-$('form-url').addEventListener('submit',function(e){e.preventDefault();runUrl($('url').value.trim());});
+function setTab(t){}
+document.querySelectorAll('[data-example]').forEach(function(b){b.addEventListener('click',function(){runExample(b.dataset.example);});});
 $('validate-code').addEventListener('click',function(){runCode($('code').value);});
 
-/* Rate limit: 20 checks per hour per browser here; enforce by IP on the server. */
-function rateOk(){
-  try{var k='ol_schema_checks',now=Date.now(),a=JSON.parse(localStorage.getItem(k)||'[]').filter(function(t){return now-t<3600000;});
-    if(a.length>=20){return false;}a.push(now);localStorage.setItem(k,JSON.stringify(a));}catch(e){}
-  return true;
-}
-function runUrl(u){
-  var note=$('url-note');note.hidden=true;
-  if(!u){note.hidden=false;note.innerHTML='Enter a page URL, or try one of the examples.';return;}
-  if(!/^https?:\/\//i.test(u))u='https://'+u;
-  var ex=null;Object.keys(EX).forEach(function(k){if(EX[k].url.replace(/\/$/,'')===u.replace(/\/$/,''))ex=EX[k];});
-  if(!rateOk()){note.hidden=false;note.innerHTML="<b>You've hit 20 checks this hour.</b> Take a break and come back soon. Your results so far are still below.";return;}
-  if(ex){
-    var srcs=[{input:ex.raw,location:'raw'}];
-    if($('ai-toggle').checked&&ex.js)srcs.push({input:ex.js,location:'js'});
-    render(runValidation(srcs,{fmt:'auto'}),{mode:'url',url:u,ai:$('ai-toggle').checked,example:true});
-    return;
-  }
-  // Live fetching runs server-side in production (raw fetch + headless render).
-  note.hidden=false;
-  note.innerHTML="<b>Live URL checks run on our server</b>, which fetches your page twice: once as raw HTML (what AI crawlers read) and once fully rendered. This preview can't reach other sites from your browser. For now, open the page, view its source (Ctrl+U or Cmd+Option+U), copy everything and paste it into <a href=\"#\" id=\"go-paste\">Paste code</a>. You can also try one of the examples above.";
-  $('go-paste').addEventListener('click',function(e){e.preventDefault();setTab('code');$('code').focus();});
+function rateOk(){return true;}
+function runExample(k){
+  var ex=EX[k];if(!ex)return;
+  var srcs=[{input:ex.raw,location:'raw'}];
+  if(ex.js)srcs.push({input:ex.js,location:'js'});
+  render(runValidation(srcs,{fmt:'auto'}),{mode:'url',url:ex.url,ai:true,example:true});
 }
 function runCode(c){
   if(!c.trim()){toast('Paste some markup first');return;}
@@ -1076,7 +1041,7 @@ function render(rep,ctx){
   var elig=cards.filter(function(c){return c.status==='eligible';}).length;
   var raw=cards.filter(function(c){return c.loc==='raw';}).length,js=cards.filter(function(c){return c.loc==='js';}).length;
   var rawLabel=ctx.mode==='url'||ctx.html?(js===0?'Yes':raw===0?'No':'Partly'):'n/a';
-  var rawSub=ctx.mode==='url'||ctx.html?(js?raw+' of '+cards.length+' blocks in raw HTML':'All blocks in raw HTML'):'Paste a URL or full HTML';
+  var rawSub=ctx.mode==='url'||ctx.html?(js?raw+' of '+cards.length+' blocks in raw HTML':'All blocks in raw HTML'):'Paste the full page source';
   var hintsOk=rep.hints.filter(function(h){return h.ok;}).length;
   var h='<div class="summary">'+
     '<div class="stat"><div class="n">'+cards.length+'</div><div class="l">Blocks found</div></div>'+
@@ -1123,7 +1088,7 @@ function render(rep,ctx){
   $('a-csv').addEventListener('click',function(){copy(csv(rep),'CSV copied. Paste into Sheets or Excel');});
   $('a-share').addEventListener('click',function(){copy('https://organiclabs.ai/tools/schema-validator'+(ctx.url?'?url='+encodeURIComponent(ctx.url):''),'Link copied');});
   $('a-email').addEventListener('click',function(){$('lead').scrollIntoView({behavior:'smooth',block:'center'});$('lead-email').focus({preventScroll:true});});
-  $('a-again').addEventListener('click',function(){setTab('url');$('url').value='';R.style.display='none';$('tool').scrollIntoView({behavior:'smooth'});$('url').focus({preventScroll:true});});
+  $('a-again').addEventListener('click',function(){$('code').value='';R.style.display='none';$('tool').scrollIntoView({behavior:'smooth'});$('code').focus({preventScroll:true});});
   $('lead-form').addEventListener('submit',function(e){e.preventDefault();var v=$('lead-email').value.trim();var m=$('lead-msg');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent='Please enter a valid email address.';return;}
     m.textContent='Thanks. This preview doesn\'t send email yet. At launch, the report goes to '+v+'.';});

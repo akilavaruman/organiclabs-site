@@ -480,7 +480,7 @@ footer.site a{margin-left:0}
       <div class="tabs" role="tablist" aria-label="Mode">
         <button role="tab" aria-selected="true" data-tab="one" id="tab-one">Check one</button>
         <button role="tab" aria-selected="false" data-tab="bulk" id="tab-bulk">Bulk (CSV)</button>
-        <button role="tab" aria-selected="false" data-tab="url" id="tab-url">Check a URL</button>
+        <button role="tab" aria-selected="false" data-tab="url" id="tab-url">Check page source</button>
       </div>
 
       <!-- CHECK ONE -->
@@ -541,16 +541,11 @@ footer.site a{margin-left:0}
 
       <!-- URL -->
       <div class="panel" id="panel-url" role="tabpanel" aria-labelledby="tab-url" hidden>
-        <form id="form-url" class="row" novalidate>
-          <label for="chk-url" style="position:absolute;left:-9999px">Page URL</label>
-          <input class="input" id="chk-url" placeholder="https://yoursite.com/page">
-          <button class="btn" type="submit">Check URL</button>
-        </form>
-        <details class="adv2" id="src-adv" style="margin-top:12px"><summary style="list-style:none;cursor:pointer;font:500 14px Inter,sans-serif;color:var(--muted);padding:4px 0">&#9656; Or paste the page source (Ctrl+U, copy all)</summary>
+        <div id="src-adv"><p class="note" style="margin:0 0 4px">Paste a page's source to check its title, description and H1 as Google and AI crawlers first see them: open the page, view the source (Ctrl+U or Cmd+Option+U), copy everything and paste it here.</p>
           <label for="src" style="position:absolute;left:-9999px">Page source</label>
           <textarea id="src" class="input" spellcheck="false" style="min-height:110px;margin-top:8px;font:13px/1.5 'JetBrains Mono',monospace"></textarea>
           <button class="btn btn-sm" id="src-go" type="button" style="margin-top:10px">Check source</button>
-        </details>
+        </div>
         <div class="note" id="url-note" hidden></div>
         <div id="url-out"></div>
       </div>
@@ -902,10 +897,6 @@ var SAMPLE='Address,Title 1,Meta Description 1\n'+
 $('ex-bulk').addEventListener('click',function(){$('csv').value=SAMPLE;runBulk(SAMPLE);});
 
 /* ===================== Check a URL ===================== */
-$('form-url').addEventListener('submit',function(e){e.preventDefault();var u=$('chk-url').value.trim(),n=$('url-note');n.hidden=false;
-  if(!u){n.innerHTML='Enter a page URL, or paste the page source below.';return;}
-  n.innerHTML='<b>URL checks run on our server</b>, which reads the raw HTML (what Google and AI crawlers fetch first) and spots descriptions only set by JavaScript. This preview can\'t reach other sites. View the page source (Ctrl+U or Cmd+Option+U), copy everything and paste it below.';
-  $('src-adv').open=true;});
 $('src-go').addEventListener('click',function(){
   var h=$('src').value;if(!h.trim()){toast('Paste the page source first');return;}$('url-note').hidden=true;
   var doc=new DOMParser().parseFromString(h,'text/html'),all=function(s){return doc.querySelectorAll(s);};
