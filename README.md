@@ -2,8 +2,12 @@
 
 Static pages for organiclabs.ai, ready for GitHub Pages.
 
-- `/services/` services hub, plus AI search optimization, SaaS SEO consultant, fractional SEO consultant and B2B SEO audit
+- `/services/` services hub, plus AI search optimization, SaaS SEO consultant, fractional SEO consultant, B2B SEO audit and programmatic SEO
 - `/tools/` free tools hub, plus six free tools
+- `/solutions/` startup, scaleup and enterprise SEO pages
+- `/blog/` blog hub, plus seven agency listicles (screenshots in each page's `img/` folder)
+- `/case-studies/` case studies hub
+- `/testimonials/` testimonials hub
 - `/` redirects to `/services/`
 
 ## Publish on GitHub Pages
